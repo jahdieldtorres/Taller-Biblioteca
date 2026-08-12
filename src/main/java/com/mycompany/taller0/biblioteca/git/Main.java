@@ -4,13 +4,26 @@
 
 package com.mycompany.taller0.biblioteca.git;
 
-/**
- *
- * @author ESTUDIANTES
- */
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class Main {
+    static ArrayList<Client> clients = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        // Menu   (Phase 8)
     }
+}
+static void createClient() {
+    System.out.print("ID: ");
+    String id = sc.nextLine();
+    System.out.print("Name: ");
+    String name = sc.nextLine();
+    System.out.print("Phone: ");
+    String phone = sc.nextLine();
+    System.out.print("Email: ");
+    String email = sc.nextLine();
+    clients.add(new Client(id, name, phone, email));
+    System.out.println("Client created successfully.");
 }
