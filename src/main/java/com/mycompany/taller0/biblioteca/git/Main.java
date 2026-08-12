@@ -4,13 +4,73 @@
 
 package com.mycompany.taller0.biblioteca.git;
 
-/**
- *
- * @author ESTUDIANTES
- */
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class Main {
+    static ArrayList<Client> clients = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        // Menu   (Phase 8)
     }
+
+static void createClient() {
+    System.out.print("ID: ");
+    String id = sc.nextLine();
+    System.out.print("Name: ");
+    String name = sc.nextLine();
+    System.out.print("Phone: ");
+    String phone = sc.nextLine();
+    System.out.print("Email: ");
+    String email = sc.nextLine();
+    clients.add(new Client(id, name, phone, email));
+    System.out.println("Client created successfully.");
+    }
+
+static void listClients() {
+    if (clients.isEmpty()) {
+        System.out.println("No clients registered.");
+        return;
+    }
+    for (Client c : clients) {
+        System.out.println(c);
+    }
+}
+
+static Client findClient(String id) {
+    for (Client c : clients) {
+        if (c.getId().equals(id)) return c;
+    }
+    return null;
+}
+static void updateClient() {
+    System.out.print("ID of client to update: ");
+    String id = sc.nextLine();
+    Client c = findClient(id);
+    if (c == null) {
+        System.out.println("Client not found.");
+        return;
+    }
+    System.out.print("New name: ");
+    c.setName(sc.nextLine());
+    System.out.print("New phone: ");
+    c.setPhone(sc.nextLine());
+    System.out.print("New email: ");
+    c.setEmail(sc.nextLine());
+    System.out.println("Client updated.");
+}
+
+static void deleteClient() {
+    System.out.print("ID of client to delete: ");
+    String id = sc.nextLine();
+    Client c = findClient(id);
+    if (c == null) {
+        System.out.println("Client not found.");
+        return;
+    }
+    clients.remove(c);
+    System.out.println("Client deleted.");
+}
+
 }
