@@ -44,5 +44,20 @@ static Client findClient(String id) {
     }
     return null;
 }
-
+static void updateClient() {
+    System.out.print("ID of client to update: ");
+    String id = sc.nextLine();
+    Client c = findClient(id);
+    if (c == null) {
+        System.out.println("Client not found.");
+        return;
+    }
+    System.out.print("New name: ");
+    c.setName(sc.nextLine());
+    System.out.print("New phone: ");
+    c.setPhone(sc.nextLine());
+    System.out.print("New email: ");
+    c.setEmail(sc.nextLine());
+    System.out.println("Client updated.");
+}
 }
