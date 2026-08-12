@@ -14,7 +14,7 @@ public class Main {
     public static void main(String[] args) {
         // Menu   (Phase 8)
     }
-}
+
 static void createClient() {
     System.out.print("ID: ");
     String id = sc.nextLine();
@@ -26,4 +26,16 @@ static void createClient() {
     String email = sc.nextLine();
     clients.add(new Client(id, name, phone, email));
     System.out.println("Client created successfully.");
+    }
+
+static void listClients() {
+    if (clients.isEmpty()) {
+        System.out.println("No clients registered.");
+        return;
+    }
+    for (Client c : clients) {
+        System.out.println(c);
+    }
+}
+
 }
