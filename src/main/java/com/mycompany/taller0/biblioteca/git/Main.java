@@ -38,4 +38,11 @@ static void listClients() {
     }
 }
 
+static Client findClient(String id) {
+    for (Client c : clients) {
+        if (c.getId().equals(id)) return c;
+    }
+    return null;
+}
+
 }
