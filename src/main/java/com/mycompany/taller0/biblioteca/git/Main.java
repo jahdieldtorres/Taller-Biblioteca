@@ -3,11 +3,12 @@
  */
 
 package com.mycompany.taller0.biblioteca.git;
-
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
+    static ArrayList<Loan> loans = new ArrayList<>();
     static ArrayList<Book> books = new ArrayList<>();
     static ArrayList<Client> clients = new ArrayList<>();
     static Scanner sc = new Scanner(System.in);
@@ -136,5 +137,35 @@ public static void deleteBook() {
 
     books.remove(book);
     System.out.println("Book deleted successfully.");
+}
+public static void createLoan() {
+    System.out.println("--- Register Loan ---");
+    System.out.print("Loan ID: ");
+    String loanId = sc.nextLine();
+    System.out.print("Client ID: ");
+    String clientId = sc.nextLine();
+    System.out.print("Book code: ");
+    String bookCode = sc.nextLine();
+
+    Client client = findClient(clientId);
+    Book book = searchBook(bookCode);
+
+    if (client == null) {
+        System.out.println("Client not found.");
+        return;
+    }
+    if (book == null) {
+        System.out.println("Book not found.");
+        return;
+    }
+    if (!book.isAvailable()) {
+        System.out.println("Book is not available.");
+        return;
+    }
+
+    Loan loan = new Loan(loanId, client, book, LocalDate.now());
+    loans.add(loan);
+    book.setAvailable(false);
+    System.out.println("Loan registered successfully.");
 }
 }
