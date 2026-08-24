@@ -97,4 +97,12 @@ public static void listBooks() {
         System.out.println(b);
     }
 }
+public static Book searchBook(String code) {
+    for (Book b : books) {
+        if (b.getCode().equals(code)) {
+            return b;
+        }
+    }
+    return null;
+}
 }
