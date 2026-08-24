@@ -87,5 +87,14 @@ static void deleteClient() {
     books.add(book);
     System.out.println("Book created successfully.");
 }
-
+public static void listBooks() {
+    System.out.println("--- Book List ---");
+    if (books.isEmpty()) {
+        System.out.println("No books registered.");
+        return;
+    }
+    for (Book b : books) {
+        System.out.println(b);
+    }
+}
 }
