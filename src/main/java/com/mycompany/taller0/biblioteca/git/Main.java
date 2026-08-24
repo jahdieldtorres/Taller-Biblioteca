@@ -168,4 +168,18 @@ public static void createLoan() {
     book.setAvailable(false);
     System.out.println("Loan registered successfully.");
 }
+public static void returnLoan() {
+    System.out.print("Enter loan ID to return: ");
+    String loanId = sc.nextLine();
+
+    for (Loan loan : loans) {
+        if (loan.getLoanId().equals(loanId) && loan.getStatus().equals("ACTIVE")) {
+            loan.setStatus("RETURNED");
+            loan.getBook().setAvailable(true);
+            System.out.println("Book returned successfully.");
+            return;
+        }
+    }
+    System.out.println("Active loan not found.");
+}
 }
