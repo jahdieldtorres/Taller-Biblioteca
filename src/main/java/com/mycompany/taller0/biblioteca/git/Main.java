@@ -105,4 +105,23 @@ public static Book searchBook(String code) {
     }
     return null;
 }
+public static void updateBook() {
+    System.out.print("Enter the code of the book to update: ");
+    String code = sc.nextLine();
+    Book book = searchBook(code);
+
+    if (book == null) {
+        System.out.println("Book not found.");
+        return;
+    }
+
+    System.out.print("New title: ");
+    book.setTitle(sc.nextLine());
+    System.out.print("New publication year: ");
+    book.setPublicationYear(Integer.parseInt(sc.nextLine()));
+    System.out.print("New author: ");
+    book.setAuthor(sc.nextLine());
+
+    System.out.println("Book updated successfully.");
+}
 }
