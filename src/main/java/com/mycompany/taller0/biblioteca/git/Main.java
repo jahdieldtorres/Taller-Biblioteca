@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
+    static ArrayList<Book> books = new ArrayList<>();
     static ArrayList<Client> clients = new ArrayList<>();
     static Scanner sc = new Scanner(System.in);
 
@@ -71,6 +72,69 @@ static void deleteClient() {
     }
     clients.remove(c);
     System.out.println("Client deleted.");
-}
+}public static void createBook() {
+    System.out.println("--- Create Book ---");
+    System.out.print("Code: ");
+    String code = sc.nextLine();
+    System.out.print("Title: ");
+    String title = sc.nextLine();
+    System.out.print("Publication year: ");
+    int year = Integer.parseInt(sc.nextLine());
+    System.out.print("Author: ");
+    String author = sc.nextLine();
 
+    Book book = new Book(code, title, year, author);
+    books.add(book);
+    System.out.println("Book created successfully.");
+}
+public static void listBooks() {
+    System.out.println("--- Book List ---");
+    if (books.isEmpty()) {
+        System.out.println("No books registered.");
+        return;
+    }
+    for (Book b : books) {
+        System.out.println(b);
+    }
+}
+public static Book searchBook(String code) {
+    for (Book b : books) {
+        if (b.getCode().equals(code)) {
+            return b;
+        }
+    }
+    return null;
+}
+public static void updateBook() {
+    System.out.print("Enter the code of the book to update: ");
+    String code = sc.nextLine();
+    Book book = searchBook(code);
+
+    if (book == null) {
+        System.out.println("Book not found.");
+        return;
+    }
+
+    System.out.print("New title: ");
+    book.setTitle(sc.nextLine());
+    System.out.print("New publication year: ");
+    book.setPublicationYear(Integer.parseInt(sc.nextLine()));
+    System.out.print("New author: ");
+    book.setAuthor(sc.nextLine());
+
+    System.out.println("Book updated successfully.");
+}
+public static void deleteBook() {
+    System.out.print("Enter the code of the book to delete: ");
+    String code = sc.nextLine();
+    Book book = searchBook(code);
+
+    if (book == null) {
+        System.out.println("Book not found.");
+        return;
+    }
+
+    books.remove(book);
+    System.out.println("Book deleted successfully.");
+}
 }
