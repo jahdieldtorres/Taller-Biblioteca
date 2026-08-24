@@ -124,4 +124,17 @@ public static void updateBook() {
 
     System.out.println("Book updated successfully.");
 }
+public static void deleteBook() {
+    System.out.print("Enter the code of the book to delete: ");
+    String code = sc.nextLine();
+    Book book = searchBook(code);
+
+    if (book == null) {
+        System.out.println("Book not found.");
+        return;
+    }
+
+    books.remove(book);
+    System.out.println("Book deleted successfully.");
+}
 }
