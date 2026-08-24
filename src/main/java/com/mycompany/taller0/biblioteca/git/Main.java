@@ -182,4 +182,14 @@ public static void returnLoan() {
     }
     System.out.println("Active loan not found.");
 }
+public static void listLoans() {
+    System.out.println("--- Loan List ---");
+    if (loans.isEmpty()) {
+        System.out.println("No loans registered.");
+        return;
+    }
+    for (Loan l : loans) {
+        System.out.println(l);
+    }
+}
 }
